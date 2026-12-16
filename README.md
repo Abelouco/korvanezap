@@ -21,8 +21,14 @@ Depois leia o QR code com o celular (WhatsApp > Dispositivos conectados), igual 
 - "Sair" fecha de verdade; o X manda para a bandeja (dá para mudar em Opções).
 
 ## Onde ficam os dados
-- Configurações: `%APPDATA%\KorvaneZAP\config.json`
-- Sessão do WhatsApp: `%LOCALAPPDATA%\KorvaneZAP\WebView2` (apague para deslogar de vez)
+Tudo fica na pasta `dados`, ao lado do `KorvaneZAP.exe`:
+- `dados\config.json`: configurações
+- `dados\WebView2`: sessão do WhatsApp (apague com o app fechado para deslogar de vez)
+
+Não compartilhe a pasta `dados`: ela mantém o seu WhatsApp conectado.
+
+## Atualizar
+Feche pela bandeja > **Sair** e troque só o `KorvaneZAP.exe`, mantendo a pasta `dados`. Quem vem da 1.0.0 precisa ler o QR code de novo, porque os dados mudaram de lugar.
 
 Requer Windows 10/11 com o Microsoft Edge WebView2 Runtime (já vem no Windows 11).
 

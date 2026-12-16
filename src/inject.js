@@ -148,7 +148,7 @@
       '--WDS-surface-elevated-emphasized': elev2, '--WDS-systems-chat-surface-composer': elev2,
       '--WDS-systems-bubble-surface-incoming': entrada, '--WDS-systems-bubble-surface-outgoing': saida,
       '--WDS-accent': destaque, '--WDS-content-action-emphasized': destaque, '--WDS-persistent-always-branded': destaque,
-      '--WDS-content-external-link': destaque, '--splashscreen-progress-primary': destaque,
+      '--WDS-content-external-link': destaque, '--splashscreen-progress-primary': destaque, '--splashscreen-progress-background': elev2,
       '--WDS-accent-deemphasized': acentoFundo, '--WDS-components-filter-surface-selected': acentoFundo,
       '--WDS-content-default': texto, '--WDS-content-action-default': texto, '--splashscreen-primary-title': texto
     } };
@@ -164,10 +164,22 @@
   var style = document.createElement('style');
   style.id = 'zl-style';
 
+  function rgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255);
+  }
+
   function css(t) {
     if (!t) return '';
     var v = '';
-    for (var k in t.vars) v += k + ':' + t.vars[k] + ' !important;';
+    for (var k in t.vars) {
+      v += k + ':' + t.vars[k] + ' !important;';
+      // O WhatsApp guarda uma cópia "r, g, b" de cada cor (-RGB no WDS, -rgb na
+      // tela de carregamento) e usa essa cópia nos degradês: o fundo da setinha de
+      // ações das mensagens e o brilho sobre o logo ao abrir. Sem trocar as duas,
+      // sobra um bloco com a cor original em cima do tema.
+      v += k + (k.indexOf('--WDS-') === 0 ? '-RGB:' : '-rgb:') + rgb(t.vars[k]) + ' !important;';
+    }
     return 'html,body,.dark,.light,:root{' + v + '}' + (t.extra || '');
   }
 
